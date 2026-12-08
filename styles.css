@@ -211,6 +211,14 @@ dialog::backdrop { background:var(--overlay); backdrop-filter:blur(6px) }
 .set-context { padding:var(--space-5); background:var(--surface); border-radius:var(--radius); margin-top:var(--space-4) }
 .set-context h2 { font-size:var(--text-xl) }
 .set-context p { color:var(--text-secondary); margin-top:var(--space-2) }
+.royalty-numbering { margin-top:var(--space-4); font-size:var(--text-sm) }
+.royalty-numbering summary { cursor:pointer; font-weight:600 }
+.royalty-numbering ul { padding-inline-start:var(--space-5); margin-block:var(--space-3); color:var(--text-secondary) }
+.royalty-numbering li + li { margin-top:var(--space-1) }
+.royalty-numbering a { text-decoration:underline }
+.royalty-card-numbering { grid-column:1/-1 }
+.royalty-card-numbering small { display:block; color:var(--text-muted); margin-top:var(--space-1) }
+
 @media(min-width:1500px) { .set-grid { grid-template-columns:repeat(4,minmax(0,1fr)) } }
 @media(max-width:1150px) {
  .topbar { padding:var(--space-5) } .content { padding:0 var(--space-5) var(--space-6) }

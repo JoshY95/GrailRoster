@@ -1,5 +1,10 @@
 # GrailRoster handover
 
+## Royalty WWE 2026 serial numbering — 8 December 2026
+
+- The checklist now shows Topps-confirmed numbering for 34 subsets and individual 1/1 confirmations for the John Cena (AFA-JC) and The Rock (AFA-TR) footwear relic autographs. The box guide and collector guide are linked in the checklist; pack odds are linked separately.
+- Serial tiers are informational at subset level, not invented card editions. Liquid Gold 1/1 is a set note pending identifiable cards. No catalogue IDs, counts, saved collections, or database records changed.
+
 ## Topps NOW WG26 — 28 November 2026
 
 - Bloodline / 946, Survivor Series: WarGames poster, appended at order 145. Topps lists a base poster, Rainbow Foil Short Print and Gold Super Short Print /26. Annual totals are 145 identities and 236 edition rows. Final print run, Rainbow numbering and physical card-back code are pending.
