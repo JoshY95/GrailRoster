@@ -30,7 +30,7 @@ const index = require('../data/catalogue-index.json');
     assert.equal(after.owned,'owned');
     assert.deepEqual([...after.sets].sort(),index.sets.map(s=>s.id).sort());
     const royalty = '2026-topps-royalty-wwe';
-    await page.locator('#setFilter').selectOption(royalty);
+    await page.locator(`#dashboardSets [data-set-id="${royalty}"]`).click();
     const numbering = page.locator('#setContext .royalty-numbering');
     await numbering.locator('summary').click();
     assert.match(await numbering.innerText(), /Base \/99, Red \/75, Purple \/50, Blue \/25, Gold \/10, Green \/5, Platinum 1\/1/);
