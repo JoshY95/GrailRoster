@@ -34,8 +34,48 @@ window.GrailUI = (() => {
   function cardPlaceholder(card, set) {
     return `<div class="card-placeholder" data-cover="${coverStyle(set)}"><div class="cover-top"><span>${escape(set?.year || '')} · ${escape(GrailCategories.get(set?.categoryId)?.name || '')}</span><span>#${escape(card.number)}</span></div><div class="card-placeholder-name">${escape(card.name)}</div><div class="placeholder-bottom"><span>${escape(card.subset)}</span><small>Image pending</small></div></div>`;
   }
+  // Topps' Dec 7 hobby guide states numbering at the subset level. The odds
+  // sheet cautions that not every listed subject appears in every parallel.
+  const royaltyId = '2026-topps-royalty-wwe';
+  const royaltyGuide = 'https://ripped.topps.com/2026-topps-royalty-wwe-hobby-box-guide/';
+  const royaltyCollectorGuide = 'https://ripped.topps.com/2026-topps-royalty-wwe-top-cards/';
+  const royaltyOdds = 'https://cdn.shopify.com/s/files/1/0662/9749/5709/files/2026_Royalty_WWE_Odds.pdf?v=1796151181';
+  const rainbow = 'Purple /50, Blue /25, Gold /10, Green /5, Platinum 1/1';
+  const baseRainbow = 'Base /99, Red /75, ' + rainbow;
+  const royaltyNumbering = new Map([
+    ['BC', baseRainbow],
+    ...'RR SR RJ PP RA II SS EA INF IRI RRA RRS TRS SRA FCR'.split(' ').map(code => [code, '/99, ' + rainbow]),
+    ...'CA DA TTA FFW WIH SSS'.split(' ').map(code => [code, '/25, Platinum 1/1']),
+    ...'SCA DUD CMP TRA NWO LIT TRISH25'.split(' ').map(code => [code, '/10']),
+    ...'ITM DSR'.split(' ').map(code => [code, '/25, Green /5, Platinum 1/1']),
+    ...'WPA USA WC'.split(' ').map(code => [code, '1/1']),
+  ]);
+  const footwearOneOfOnes = new Set(['AFA-JC', 'AFA-TR']);
+
+  function royaltyCardNumbering(card) {
+    if (card.setId !== royaltyId) return '';
+    if (card.subsetCode === 'AFA' && footwearOneOfOnes.has(card.number)) {
+      return '<div class="royalty-card-numbering"><dt>Confirmed for this card</dt><dd>Topps lists a 1/1 for this card. Other editions are not verified here.</dd></div>';
+    }
+    const numbering = royaltyNumbering.get(card.subsetCode);
+    return numbering ? `<div class="royalty-card-numbering"><dt>Confirmed numbering for this subset</dt><dd>${escape(numbering)}<small>Not every card is confirmed in every parallel.</small></dd></div>` : '';
+  }
+
+  function royaltySetNumbering(set) {
+    if (set.id !== royaltyId) return '';
+    const entries = set.subsets.filter(subset => royaltyNumbering.has(subset.code))
+      .map(subset => `<li><strong>${escape(subset.name)}</strong>: ${escape(royaltyNumbering.get(subset.code))}</li>`).join('');
+    return `<details class="royalty-numbering">
+      <summary>Topps-confirmed serial numbering</summary>
+      <p>Numbering below is by subset. Topps does not guarantee every card appears in every parallel.</p>
+      <ul>${entries}<li><strong>Authentic Footwear Relic Autographs</strong>: John Cena (AFA-JC) and The Rock (AFA-TR) have confirmed 1/1s.</li></ul>
+      <p>Topps also confirms Liquid Gold 1/1, but the individual Liquid Silver and Gold checklist cards are not verified.</p>
+      <p><a href="${royaltyGuide}" target="_blank" rel="noopener noreferrer">Topps Hobby Box guide</a> · <a href="${royaltyCollectorGuide}" target="_blank" rel="noopener noreferrer">Topps collector guide</a> · <a href="${royaltyOdds}" target="_blank" rel="noopener noreferrer">Topps pack odds</a></p>
+    </details>`;
+  }
+
   function mountIcons() {
     document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
   }
-  return { icon, escape, coverStyle, setCover, cardPlaceholder, mountIcons };
+  return { icon, escape, coverStyle, setCover, cardPlaceholder, mountIcons, royaltyCardNumbering, royaltySetNumbering };
 })();

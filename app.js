@@ -427,6 +427,7 @@ function openCard(cardId) {
         <div><dt>Subset</dt><dd>${escapeHtml(card.subset)}</dd></div>
         <div><dt>Category</dt><dd>${escapeHtml(card.category)}</dd></div>
         <div><dt>Year</dt><dd>${escapeHtml(set.year)}</dd></div>
+        ${GrailUI.royaltyCardNumbering(card)}
       </dl>
       <p class="image-status ${entry ? "approved" : "pending"}">${entry ? "Approved reference image" : "Reference image not yet added"}</p>
       ${entry?.photographerCredit ? `<p class="image-credit">Image: ${escapeHtml(entry.photographerCredit)}</p>` : ""}
@@ -447,7 +448,7 @@ function renderCards() {
   const selectedSet = state.catalogue.sets.find((set) => set.id === state.setId);
   const context = $("#setContext");
   context.hidden = !selectedSet;
-  context.innerHTML = selectedSet ? `<button class="text-button" data-go="sets">← Set library</button><h2>${escapeHtml(selectedSet.shortName)}</h2><p>${selectedSet.year} · ${setOwnedCount(selectedSet.id)} / ${selectedSet.cardCount.toLocaleString()} checklist cards · ${formatPercentage(setOwnedCount(selectedSet.id), selectedSet.cardCount)}</p><div class="progress-track"><div class="progress-fill" style="--progress:${selectedSet.cardCount ? setOwnedCount(selectedSet.id) / selectedSet.cardCount * 100 : 0}%"></div></div>` : "";
+  context.innerHTML = selectedSet ? `<button class="text-button" data-go="sets">← Set library</button><h2>${escapeHtml(selectedSet.shortName)}</h2><p>${selectedSet.year} · ${setOwnedCount(selectedSet.id)} / ${selectedSet.cardCount.toLocaleString()} checklist cards · ${formatPercentage(setOwnedCount(selectedSet.id), selectedSet.cardCount)}</p><div class="progress-track"><div class="progress-fill" style="--progress:${selectedSet.cardCount ? setOwnedCount(selectedSet.id) / selectedSet.cardCount * 100 : 0}%"></div></div>${GrailUI.royaltySetNumbering(selectedSet)}` : "";
   $("#activeSetLabel").textContent = selectedSet ? selectedSet.name : `Across ${activeCategory().name} sets`;
   $("#cardList").innerHTML = shown.length ? shown.map(cardRow).join("") : emptyState("No cards match these filters", "Try changing the set, category, status or search.");
   $("#loadMore").hidden = shown.length >= matches.length;
