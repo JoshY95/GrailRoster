@@ -1,0 +1,113 @@
+{
+  "verifiedOn": "2026-12-21",
+  "additions": [
+    {
+      "number": "123",
+      "subject": "Team Charlotte",
+      "source": "https://www.topps.com/products/team-charlotte-2026-wwe-topps-now-r-card-123",
+      "printRun": 774
+    },
+    {
+      "number": "124",
+      "subject": "Team Mexico",
+      "source": "https://www.topps.com/products/team-mexico-2026-wwe-topps-now-r-card-124",
+      "printRun": 1969
+    },
+    {
+      "number": "125",
+      "subject": "Liv Morgan",
+      "source": "https://www.topps.com/products/liv-morgan-2026-wwe-topps-now-r-card-125",
+      "printRun": 1074
+    },
+    {
+      "number": "126",
+      "subject": "The Bloodline",
+      "source": "https://www.topps.com/products/the-bloodline-2026-wwe-topps-now-r-card-126",
+      "printRun": 716
+    },
+    {
+      "number": "127",
+      "subject": "The Rock",
+      "source": "https://www.topps.com/products/the-rock-2026-wwe-topps-now-r-card-127",
+      "printRun": 5561,
+      "extra": "Topps advertises Dwayne “The Rock” Johnson / Ata Johnson image variation short prints; configurations, quantity and printed codes were not established. No variation ID inferred."
+    },
+    {
+      "number": "WP26",
+      "subject": "Wrestlepalooza",
+      "source": "https://www.topps.com/products/finn-balor-2026-wwe-topps-now-r-card-wp26",
+      "printRun": 1097,
+      "extra": "Wrestlepalooza poster; Topps lists Finn Bálor as the subject.",
+      "printRunSource": "https://www-next.topps.com/products/finn-balor-2026-wwe-topps-now-r-card-wp26"
+    },
+    {
+      "number": "128",
+      "subject": "Chad Gable",
+      "source": "https://www.topps.com/products/chad-gable-2026-wwe-topps-now-r-card-128",
+      "printRun": null
+    },
+    {
+      "number": "129",
+      "subject": "Finn Bálor",
+      "source": "https://www.topps.com/products/finn-balor-2026-wwe-topps-now-r-card-129",
+      "printRun": null
+    },
+    {
+      "number": "130",
+      "subject": "Tiffany Stratton",
+      "source": "https://www.topps.com/products/tiffany-stratton-2026-wwe-topps-now-r-card-130",
+      "printRun": null
+    },
+    {
+      "number": "131",
+      "subject": "Kendal Grey",
+      "source": "https://www.topps.com/products/kendal-grey-2026-wwe-topps-now-r-card-131",
+      "printRun": null,
+      "extra": "Topps advertises autograph redemption cards /5 and 1/1; no unverified printed ID added."
+    },
+    {
+      "number": "JC26",
+      "subject": "John Cena Classic (RAW)",
+      "source": "https://www.topps.com/products/john-cena-classic-2026-wwe-topps-now-r-card-jc26",
+      "printRun": null
+    },
+    {
+      "number": "132",
+      "subject": "John Cena Classic",
+      "source": "https://www.topps.com/products/john-cena-classic-2026-wwe-topps-now-r-card-132",
+      "printRun": null
+    }
+  ],
+  "existingPrintRuns": [
+    {
+      "number": "119",
+      "subject": "Penta / Je’Von Evans",
+      "source": "https://www.topps.com/products/penta-je-von-evans-2026-wwe-topps-now-r-card-119",
+      "printRun": 1410
+    },
+    {
+      "number": "120",
+      "subject": "Tiffany Stratton",
+      "source": "https://www.topps.com/products/tiffany-stratton-2026-wwe-topps-now-r-card-120",
+      "printRun": 1341
+    },
+    {
+      "number": "121",
+      "subject": "Roman Reigns",
+      "source": "https://www.topps.com/products/roman-reigns-2026-wwe-topps-now-r-card-121",
+      "printRun": 2295
+    },
+    {
+      "number": "122",
+      "subject": "IYO SKY",
+      "source": "https://www.topps.com/products/iyo-sky-2026-wwe-topps-now-r-card-122",
+      "printRun": 1191
+    },
+    {
+      "number": "WG26",
+      "subject": "Bloodline / 946",
+      "source": "https://www.topps.com/products/bloodline-946-2026-wwe-topps-now-r-card-wg26",
+      "printRun": 775
+    }
+  ]
+}
