@@ -1,5 +1,11 @@
 # GrailRoster handover
 
+## Topps NOW WWE December additions — 21 December 2026
+
+- Appended official regular cards #123–132 and event posters WP26 and JC26 without renumbering prior cards. Annual counts: 157 identities (132 regular, 19 event posters) and 302 edition rows after the guarded import. Existing card, collection and image identities are unchanged.
+- Official base print runs for #123–127 and WP26, plus newly verified #119–122 and WG26, are recorded in `sources/topps-now-2025-2026/2026-12-21-now-123-132.json`. Rainbows remain unnumbered in the catalogue (quantity unverified). #127 short-print artwork and #131 redemptions are documented without guessing printed card identities. No conditional Chrome/Opal editions.
+- Reproducible import: `python scripts/prepare_now_123_132.py`. Guarded data-only transaction: `supabase/corrections/2026-12-21-now-123-132.sql`. Repository and live verification are separate.
+
 ## Royalty WWE 2026 serial numbering — 8 December 2026
 
 - The checklist now shows Topps-confirmed numbering for 34 subsets and individual 1/1 confirmations for the John Cena (AFA-JC) and The Rock (AFA-TR) footwear relic autographs. The box guide and collector guide are linked in the checklist; pack odds are linked separately.
